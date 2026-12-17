@@ -85,8 +85,9 @@ func main() {
 	}
 }
 
-func usage() error {
-	return errors.New(`usage: multimate <command>
+const usageText = `M-Ultimate Eye of God command line
+
+usage: multimate <command> [options]
 
   login                 open a session
   logout                close the session
@@ -95,7 +96,16 @@ func usage() error {
   enroll-token create   issue a one-time enrollment token
   topology              print the asset graph as edges
   audit search|verify   audit log
-  version`)
+  version               print the version
+  help, -h, --help      show this help
+
+environment:
+  MULTIMATE_SERVER      default server URL for login (http://127.0.0.1:8080)
+  MULTIMATE_PASSWORD    password for login, instead of the prompt
+`
+
+func usage() error {
+	return errors.New(usageText)
 }
 
 func run(args []string) error {
@@ -104,6 +114,9 @@ func run(args []string) error {
 	}
 	cmd, rest := args[0], args[1:]
 	switch cmd {
+	case "help", "-h", "--help":
+		fmt.Print(usageText)
+		return nil
 	case "version":
 		fmt.Println("multimate", version)
 		return nil
