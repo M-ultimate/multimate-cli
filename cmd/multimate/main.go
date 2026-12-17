@@ -76,6 +76,9 @@ func client() (*api.Client, error) {
 
 func main() {
 	if err := run(os.Args[1:]); err != nil {
+		if errors.Is(err, flag.ErrHelp) {
+			return // the flag package already printed the subcommand help
+		}
 		fmt.Fprintln(os.Stderr, "error:", err)
 		var apiErr *api.Error
 		if errors.As(err, &apiErr) && apiErr.Status == http.StatusUnauthorized {
